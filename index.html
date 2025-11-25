@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RadyoAtlas | Seçkin Radyo Dinleme Deneyimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Canlı Radyolar · Müzik Haberleri · En Son Dinlenenler</p>
+        <h1>RadyoAtlas</h1>
+        <p class="lede">Profesyonel tasarımlı, kategorilere göre ayrılmış güncel radyo listeleri. Tek tıkla çalan şık oynatıcı ve müzik dünyasından son haberlerle daima güncel kalın.</p>
+        <div class="cta-row">
+          <a class="cta primary" href="#oynatici">Dinlemeye Başla</a>
+          <a class="cta ghost" href="#kategoriler">Kategorileri Gör</a>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-pill">HD Ses</div>
+        <div class="badge-pill">Kategorilere göre filtre</div>
+        <div class="badge-pill">Son dinlenenler</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section player-section" id="oynatici">
+        <div class="section-heading">
+          <p class="eyebrow">Canlı Oynatıcı</p>
+          <h2>Seçili istasyonu şimdi dinleyin</h2>
+          <p class="section-lede">Tek tıkla çalın, durdurun veya kategoriye göre yeni bir istasyon seçin.</p>
+        </div>
+        <div class="player-card">
+          <div class="player-info">
+            <p class="pill" id="station-category">Canlı Yayın</p>
+            <h3 id="station-name">PopWave</h3>
+            <p id="station-city" class="muted">İstanbul · Güncel pop hitler</p>
+            <div class="tags" id="station-tags"></div>
+            <div class="player-controls">
+              <button class="control" id="play-toggle" aria-label="Oynat/Durdur">
+                <span id="play-icon">▶</span>
+                <span id="pause-icon" class="hidden">❚❚</span>
+                <span id="control-label">Oynat</span>
+              </button>
+              <div class="now-bar">
+                <div class="now-dot"></div>
+                <span>Şu an çalıyor</span>
+              </div>
+            </div>
+          </div>
+          <div class="player-visual">
+            <div class="cover" id="station-cover" aria-hidden="true"></div>
+            <audio id="radio-audio" preload="none"></audio>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="kategoriler">
+        <div class="section-heading">
+          <p class="eyebrow">Kategorilere Göre Radyolar</p>
+          <h2>Seçkin listelerden dilediğinizi çalın</h2>
+          <p class="section-lede">Pop, rock, haber ve elektronik listeler güncel akışlarla hazır.</p>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="filter active" data-filter="all">Tümü</button>
+          <button class="filter" data-filter="pop">Pop</button>
+          <button class="filter" data-filter="rock">Rock</button>
+          <button class="filter" data-filter="chill">Lo-Fi & Chill</button>
+          <button class="filter" data-filter="news">Haber</button>
+          <button class="filter" data-filter="electronic">Elektronik</button>
+        </div>
+        <div class="cards station-grid" id="station-grid"></div>
+      </section>
+
+      <section class="section" id="gecmis">
+        <div class="section-heading">
+          <p class="eyebrow">En Son Dinlenenler</p>
+          <h2>Son oynatılan istasyonlar</h2>
+          <p class="section-lede">Geçmişi anında açın, kaldığınız yerden devam edin.</p>
+        </div>
+        <div class="history-panel">
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+      </section>
+
+      <section class="section news" id="haberler">
+        <div class="section-heading">
+          <p class="eyebrow">Müzik Haberleri</p>
+          <h2>Güncel sahne ve endüstri gelişmeleri</h2>
+          <p class="section-lede">Trend listeler, festivaller ve yeni albümlerden başlıklar.</p>
+        </div>
+        <div class="cards news-grid">
+          <article class="card news-card">
+            <p class="pill">Yeni Albüm</p>
+            <h3>Elektronik sahnede bahar dalgası</h3>
+            <p>Berlin ve İstanbul merkezli prodüktörler ortak bir derleme albüm için stüdyoya girdi. Çıkış tarihi Mayıs.</p>
+          </article>
+          <article class="card news-card">
+            <p class="pill">Festival</p>
+            <h3>Yaz turneleri açıklanıyor</h3>
+            <p>Avrupa’daki major rock festivalleri, hibrit yayınla konserleri çevrimiçi dinleme seçeneğini ekledi.</p>
+          </article>
+          <article class="card news-card">
+            <p class="pill">Trend</p>
+            <h3>Lo-Fi listeleri rekor kırıyor</h3>
+            <p>Çalışırken dinlenen Lo-Fi kanalları hafta içi akşamlarında %18 büyüdü; yayıncılar yeni setler hazırlıyor.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>RadyoAtlas — profesyonel radyo dinleme deneyimi.</p>
+      <p class="muted">Tek tıkla çalan oynatıcı, güncel listeler ve haberlerle geliştirildi.</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
